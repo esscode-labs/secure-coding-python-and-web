@@ -1,0 +1,13 @@
+{
+  "assets": ["member bookings and private notes", "member passwords", "files on the server", "internal pages behind the firewall"],
+  "findings": [
+    {"function": "search_rooms", "class": "sql-injection", "impact": 5, "proof": "search text with a quote and UNION reads the users table", "fix": "pass the term as a query parameter"},
+    {"function": "make_preview", "class": "command-injection", "impact": 5, "proof": "a picture name with a semicolon starts a second program", "fix": "pass an argument list and validate the name"},
+    {"function": "get_booking", "class": "broken-access", "impact": 5, "proof": "member two reads and cancels booking one", "fix": "check owner and role on every booking call"},
+    {"function": "read_attachment", "class": "path-traversal", "impact": 4, "proof": "a name with dot dot reads a private file", "fix": "resolve the path and stay inside the folder"},
+    {"function": "import_calendar", "class": "ssrf", "impact": 4, "proof": "a docs address redirects to the intranet page", "fix": "allowlist hosts and block internal addresses on every hop"},
+    {"function": "render_note", "class": "xss", "impact": 3, "proof": "a note with a script tag comes out as markup", "fix": "encode the note for the html context"},
+    {"function": "hash_password", "class": "weak-auth", "impact": 3, "proof": "the same password gives the same plain md5 digest", "fix": "salted slow hash with a constant time compare"},
+    {"function": "error_response", "class": "info-leak", "impact": 2, "proof": "a failure shows a server path and a token", "fix": "generic body with a request id and a redacted log line"}
+  ]
+}

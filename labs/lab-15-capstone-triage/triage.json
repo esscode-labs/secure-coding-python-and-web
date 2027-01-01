@@ -1,0 +1,12 @@
+{
+  "assets": ["TODO: what the app protects (at least three items)"],
+  "findings": [
+    {
+      "function": "TODO: the function in labs/lab-16-capstone-fix/app.py that holds the flaw",
+      "class": "one of: sql-injection, xss, path-traversal, command-injection, ssrf, broken-access, weak-auth, info-leak",
+      "impact": 3,
+      "proof": "TODO: the input you would send to the lab app (at least three words)",
+      "fix": "TODO: the change in one sentence (at least three words)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "assets": ["booking titles and private notes", "member accounts and roles", "the attachment folder on disk", "internal admin pages behind the firewall"],
+  "boundaries": ["browser to app: every query value, header and cookie", "app to database and to the file system", "app to other hosts when it fetches a URL"],
+  "rows": [
+    {"route": "/search", "input": "q and sort in the query string", "sink": "sql", "class": "sql-injection", "control": "parameters for values and an allowlist for sort"},
+    {"route": "/card", "input": "booking title typed by a member", "sink": "html", "class": "xss", "control": "encode the text for the html context"},
+    {"route": "/files", "input": "name of the attachment", "sink": "file", "class": "path-traversal", "control": "resolve the path and keep it inside the folder"},
+    {"route": "/thumb", "input": "image name", "sink": "shell", "class": "command-injection", "control": "pass an argument list and validate the name"},
+    {"route": "/preview", "input": "url to preview", "sink": "http", "class": "ssrf", "control": "allowlist hosts and block internal addresses on every hop"},
+    {"route": "/bookings/<id>", "input": "booking id in the path", "sink": "sql", "class": "broken-access", "control": "check that the booking belongs to the caller"},
+    {"route": "/login", "input": "password and cookie", "sink": "session", "class": "weak-auth", "control": "salted slow hash and random session ids"},
+    {"route": "/redirect", "input": "next address after login", "sink": "redirect", "class": "open-redirect", "control": "accept only local paths"},
+    {"route": "/settings", "input": "saved preferences blob", "sink": "loader", "class": "deserialization", "control": "load plain json and keep known keys only"}
+  ]
+}

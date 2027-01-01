@@ -1,0 +1,21 @@
+{
+  "hosts": {
+    "rooms.lab.test": "192.0.2.20",
+    "docs.lab.test": "192.0.2.21",
+    "cdn.lab.test": "192.0.2.140",
+    "intranet.lab.test": "192.0.2.130",
+    "localhost": "127.0.0.1"
+  },
+  "pages": {
+    "http://rooms.lab.test/floor-plan": {"status": 200, "body": "Floor plan: level two, rooms Birch, Cedar and Rowan."},
+    "https://rooms.lab.test/floor-plan": {"status": 200, "body": "Floor plan: level two, rooms Birch, Cedar and Rowan."},
+    "http://docs.lab.test/calendar": {"status": 200, "body": "BEGIN:CALENDAR\nEVENT:Open day\nEND:CALENDAR"},
+    "http://docs.lab.test/go": {"status": 302, "location": "http://intranet.lab.test/admin"},
+    "http://docs.lab.test/hop": {"status": 302, "location": "http://rooms.lab.test/floor-plan"},
+    "http://cdn.lab.test/x": {"status": 200, "body": "INTERNAL: cdn name points inside the network (lab)"},
+    "http://intranet.lab.test/admin": {"status": 200, "body": "INTERNAL: admin panel (lab)"},
+    "http://192.0.2.130/admin": {"status": 200, "body": "INTERNAL: admin panel by address (lab)"},
+    "http://localhost/admin": {"status": 200, "body": "INTERNAL: local admin (lab)"},
+    "http://127.0.0.1/admin": {"status": 200, "body": "INTERNAL: local admin by address (lab)"}
+  }
+}

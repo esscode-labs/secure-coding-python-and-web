@@ -1,0 +1,13 @@
+{
+  "assets": ["TODO: what would hurt to lose or leak (at least three)"],
+  "boundaries": ["TODO: where data crosses from untrusted to trusted (at least two)"],
+  "rows": [
+    {
+      "route": "TODO: a route from `python -m labapp routes`, for example /search",
+      "input": "TODO: the value the visitor controls",
+      "sink": "one of: sql, html, file, shell, http, session, redirect, loader",
+      "class": "one of: sql-injection, xss, path-traversal, command-injection, ssrf, broken-access, weak-auth, open-redirect, deserialization",
+      "control": "TODO: one sentence on what would stop it (at least three words)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Secure AI-assisted coding playground",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "files.exclude": { "**/__pycache__": true }
+      }
+    }
+  },
+  "containerEnv": { "PYTHONDONTWRITEBYTECODE": "1" }
+}
